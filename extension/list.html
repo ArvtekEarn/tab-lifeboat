@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tab Lifeboat</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#1d2433;background:#f6f8fc}
+header{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.8rem 1.2rem;background:#fff;border-bottom:1px solid #dde3ee;position:sticky;top:0}
+header h1{font-size:1.15rem;margin:0 1rem 0 0} #q{flex:1;min-width:180px;padding:.4rem .6rem;border:1px solid #c5cfe0;border-radius:6px}
+main{max-width:1000px;margin:1rem auto;padding:0 1rem}
+.g{background:#fff;border:1px solid #dde3ee;border-radius:8px;margin:0 0 .9rem;padding:.6rem .9rem}
+.gh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap} .gh .t{font-weight:600;flex:1;min-width:120px;border:0;font:inherit;font-weight:600;background:transparent}
+.meta{color:#5a6478} button{font:inherit;font-size:.9em;padding:.2rem .55rem;border:1px solid #c5cfe0;background:#fff;border-radius:5px;cursor:pointer}
+ul{list-style:none;margin:.4rem 0 0;padding:0} li{display:flex;gap:.4rem;align-items:center;padding:.12rem 0}
+li a{color:#1d4fbf;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1} li a:hover{text-decoration:underline}
+li img{width:16px;height:16px} li .x{border:0;color:#999;padding:0 .3rem} #status{font-size:.9em}
+.ok{color:#1a7f37}.bad{color:#b42318} section h2{font-size:1rem;margin:1.5rem 0 .5rem}
+dialog textarea{width:min(80vw,700px);height:300px;font:12px monospace}
+</style></head>
+<body>
+<header>
+<h1>⛵ Tab Lifeboat</h1>
+<span class="meta" id="count"></span>
+<input id="q" placeholder="Search saved tabs">
+<button id="imp">Import</button><button id="exp">Export</button><button id="bk">Back up now</button>
+<span id="status"></span>
+</header>
+<main>
+<div id="groups"></div>
+<section id="autos"></section>
+<section id="trash"></section>
+<section><h2>Settings</h2>
+<label><input type="checkbox" id="setBackup"> Keep a backup file in Downloads/TabLifeboat (after each change + daily)</label><br>
+<label><input type="checkbox" id="setKeep"> Keep links in the list after opening them</label>
+<p class="meta">Your list lives only on this computer. The backup file is what survives a browser reset, a crash, a cleaner app or a reinstall: to restore, click Import and pick <code>tablifeboat-latest.json</code>.</p>
+</section>
+</main>
+<dialog id="dlg"><p id="dlgTitle"></p><textarea id="dlgText"></textarea><p>
+<input type="file" id="dlgFile" accept=".json,.txt"> <button id="dlgOk">OK</button> <button id="dlgCancel">Close</button></p></dialog>
+<script type="module" src="list.js"></script>
+</body></html>

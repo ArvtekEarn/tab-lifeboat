@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneTab Rescue: get your lost OneTab tabs back (free, in your browser)</title>
+<meta name="description" content="Lost your OneTab list after a Chrome update, crash or reset? Drop OneTab's data folder here and get your tabs back as a list you can re-import. Free, nothing is uploaded.">
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d2433}
+h1{font-size:1.7rem;margin-bottom:.2rem} .sub{color:#5a6478;margin-top:0}
+code,kbd{background:#eef1f6;padding:.1rem .35rem;border-radius:4px;font-size:.92em;word-break:break-all}
+#drop{border:2px dashed #8aa0c8;border-radius:10px;padding:2rem;text-align:center;background:#f6f8fc;cursor:pointer}
+#drop.over{background:#e6edfb} .ok{color:#1a7f37} .warn{color:#9a6700}
+ol li{margin:.35rem 0} textarea{width:100%;height:220px;font:13px monospace}
+button{font:inherit;padding:.5rem .9rem;border-radius:6px;border:1px solid #8aa0c8;background:#fff;cursor:pointer;margin:.2rem .3rem .2rem 0}
+button.primary{background:#2f5fd0;color:#fff;border-color:#2f5fd0}
+.box{border:1px solid #dde3ee;border-radius:8px;padding:1rem;margin:1rem 0}
+footer{color:#5a6478;font-size:.9rem;margin-top:3rem}
+details{margin:.4rem 0}
+</style>
+</head>
+<body>
+<h1>OneTab Rescue</h1>
+<p class="sub">Get your lost OneTab tabs back. Free. Everything runs in this page: no file leaves your computer.</p>
+
+<div class="box">
+<strong>First, stop the damage.</strong> Don't open OneTab and don't save new tabs into it until you're done.
+Old copies of your list often still sit in its data files, and new writes can erase them.
+</div>
+
+<h2>1. Find OneTab's data folder (Chrome, Edge, Brave)</h2>
+<ol>
+<li>Close the browser completely (it keeps the files locked and can overwrite old copies).</li>
+<li>Open your profile folder: in the browser, <code>chrome://version</code> (Edge: <code>edge://version</code>) shows it as <b>Profile Path</b>.</li>
+<li>Copy these folders to your Desktop, if they exist (OneTab's ID is <code>chphlpgkkbolifaimnlloiipkdnihall</code> in Chrome, <code>hoimpamkkoehapgenciaoajfkfkpgfop</code> in Edge):
+ <ul>
+ <li><code>IndexedDB/chrome-extension_&lt;ID&gt;_0</code> (OneTab 2.x, 2025 and later; on older browsers it ends in <code>.indexeddb.leveldb</code>)</li>
+ <li><code>Local Extension Settings/&lt;ID&gt;</code> (OneTab 1.x, and the copy 2.x keeps of your old list)</li>
+ </ul></li>
+<li>Drop the copied folders below (or pick all the files inside them). Use the copies, not the originals.</li>
+</ol>
+<details><summary>Typical profile paths</summary>
+<p>Windows: <code>%LOCALAPPDATA%\Google\Chrome\User Data\Default</code><br>
+macOS: <code>~/Library/Application Support/Google/Chrome/Default</code><br>
+Linux: <code>~/.config/google-chrome/Default</code><br>
+Edge: <code>Microsoft\Edge\User Data\Default</code> instead of <code>Google\Chrome\User Data\Default</code>. Very old OneTab versions used <code>Local Storage/leveldb</code>: those files work too.</p>
+</details>
+
+<h2>2. Drop the files here</h2>
+<div id="drop" tabindex="0">Drop the copied folders or files here, or click to choose files
+<input id="pick" type="file" multiple hidden></div>
+
+<div id="out" hidden>
+<h2>3. Your tabs</h2>
+<p id="summary"></p>
+<p>
+<button class="primary" id="copy">Copy list (OneTab import format)</button>
+<button id="dl">Download .txt</button>
+<button id="html">Download as clickable page</button>
+</p>
+<textarea id="text" readonly></textarea>
+<p>To put them back: OneTab → <i>Import / Export</i> → paste. Or import them into any tab manager that reads OneTab's format.</p>
+</div>
+
+<div class="box" id="never">
+<strong>Never again.</strong> OneTab keeps your list only inside the browser profile, so a crash, a cleaner app or a browser reset can wipe it.
+<b>Tab Lifeboat</b> is a free, open-source OneTab-style saver that also writes a backup file to your Downloads folder after every change,
+outside the browser's reach. <span id="storelink">(Chrome Web Store link coming soon.)</span>
+</div>
+
+<h2>Firefox?</h2>
+<p>Firefox stores extension data differently (IndexedDB in <code>storage/default/moz-extension+++…</code>). This page doesn't read it yet.</p>
+
+<footer>Not affiliated with OneTab. Open source, MIT. Your files are read with JavaScript in this tab only; you can save this page and use it offline.</footer>
+<script type="module" src="rescue.js"></script>
+</body>
+</html>

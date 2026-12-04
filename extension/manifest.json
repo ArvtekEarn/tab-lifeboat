@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Lifeboat: tab saver with a backup file",
+  "short_name": "Tab Lifeboat",
+  "version": "0.1.0",
+  "description": "Save all tabs in one click, OneTab-style, and keep an automatic backup file in Downloads. Local, free, no account.",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Save tabs to Tab Lifeboat" },
+  "permissions": ["tabs", "storage", "unlimitedStorage", "downloads", "downloads.ui", "alarms", "contextMenus"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
